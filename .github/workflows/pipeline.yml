@@ -1,0 +1,12 @@
+name: E-Commerce CI/CD Pipeline
+on: [push]
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 1 - Checkout Code
+        uses: actions/checkout@v4
+      - name: Step 2 - Run Automated Tests
+        run: python shop_test.py
+      - name: Step 3 - Deploy Application
+        run: echo "All tests passed! Deploying Online Shop to production server..."
